@@ -43,33 +43,34 @@ async def main():
 
     nnmclub_service = NNMClubService(nnmclub_client)
     nnmclub_service.login(session_id="b026c6a04e80ca9ede43b804cd92824d")
-/*
-    topic_id = 1897574
-    topic_url = f"https://nnmclub.to/forum/viewtopic.php?t={topic_id}"
-
-    async with session.get(
-        topic_url,
-        ssl=False,
-        allow_redirects=True
-    ) as response:
-        if response.status == 200:
-            html = await response.text(encoding="windows-1251")
-            print(f"Получено {len(html)} символов HTML")
-        else:
-            print(f"HTTP {response.status}")
-    */
+    
+    #topic_id = 1897574
+    #topic_url = f"https://nnmclub.to/forum/viewtopic.php?t={topic_id}"
+    #
+    #async with session.get(
+    #    topic_url,
+    #    ssl=False,
+    #    allow_redirects=True
+    #) as response:
+    #    if response.status == 200:
+    #        html = await response.text(encoding="windows-1251")
+    #        print(f"Получено {len(html)} символов HTML")
+    #    else:
+    #        print(f"HTTP {response.status}")
+    #
 
     
     try:
         async with nnmclub_client.session.get(
             NNMClubURL.VIEW_TOPIC.url,
             params={"t": 1897574},
-            ssl=False,
+            ssl=False,            
             allow_redirects=True,
         ) as response:
             if response.status == 200:
                 html = await response.text(encoding="windows-1251")
                 print(f"Получено {len(html)} символов HTML")
+                print(f"{html}")
             else:
                 print(f"HTTP {response.status}")
     finally:
